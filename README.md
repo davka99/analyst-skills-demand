@@ -71,7 +71,7 @@ The [robustness chart](reports/figures/robustness.png) shows every change estima
 
 | Source | Content | Access |
 |---|---|---|
-| [JobTech / Arbetsförmedlingen – historical job ads](https://jobtechdev.se/en/components/historical-ads), enriched files `berikade/kompletta/<year>_beta1_jsonl.zip` | Every ad on Platsbanken; 7.5 million records read for 2016–2025 (+ 2026-Q1 as a boundary file) | Open download, no key |
+| [JobTech / Arbetsförmedlingen – historical job ads](https://data.jobtechdev.se/annonser/historiska/), enriched files `berikade/kompletta/<year>_beta1_jsonl.zip` | Every ad on Platsbanken; 7.5 million records read for 2016–2025 (+ 2026-Q1 as a boundary file) | Open download, no key |
 | [JobTech historical search API](https://historical.api.jobtechdev.se) | Yearly totals, used only for reconciliation | Open, no key |
 
 **No ad text is published.** The yearly files (0.6–1.5 GB each) are streamed in GitHub Actions; the stage `build` turns each analyst ad into one row of metadata and 0/1 skill flags (`data/processed/ads_features.csv.gz`), and every result is computed from that file. Employer keys and headlines are stored only as hashes (used for de-duplication). Employer names are kept for companies and public bodies; a sole trader, whose organisation number is the owner's personal identity number, is shown as "(private individual)". Any ad can be looked up at JobTech by its id. Annotations for validation are kept as ad id + labels in `data/annotation/`; they were made by Claude (AI) sub-agents that saw only the ad text and the written guide, and the disagreements were adjudicated with a written reason for each.
